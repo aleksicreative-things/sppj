@@ -1,5 +1,5 @@
 {
-"_meta":{"updated":"2026-12-08","season":"2026"},
+"_meta":{"updated":"2026-12-15","season":"2026"},
 "games":[
 {"season":"2026","week":"1","a":"Peetu","a_pts":"134.14","b":"Niko","b_pts":"129.66"},
 {"season":"2026","week":"1","a":"Makkis","a_pts":"145.26","b":"Eero","b_pts":"99.74"},
@@ -78,7 +78,13 @@
 {"season":"2026","week":"13","a":"Allu","a_pts":"105.6","b":"Jose","b_pts":"135.5"},
 {"season":"2026","week":"13","a":"Jan","a_pts":"112.3","b":"Juho","b_pts":"130.66"},
 {"season":"2026","week":"13","a":"Makkis","a_pts":"69.14","b":"Jussi","b_pts":"78.7"},
-{"season":"2026","week":"13","a":"Niko","a_pts":"148.92","b":"Joel","b_pts":"117.8"}
+{"season":"2026","week":"13","a":"Niko","a_pts":"148.92","b":"Joel","b_pts":"117.8"},
+{"season":"2026","week":"14","a":"Anton","a_pts":"97.5","b":"Eero","b_pts":"97.64"},
+{"season":"2026","week":"14","a":"Oliver","a_pts":"128.44","b":"Allu","b_pts":"116.16"},
+{"season":"2026","week":"14","a":"Jose","a_pts":"124.14","b":"Jan","b_pts":"125.16"},
+{"season":"2026","week":"14","a":"Juho","a_pts":"102.34","b":"Makkis","b_pts":"175.68"},
+{"season":"2026","week":"14","a":"Jussi","a_pts":"134.92","b":"Niko","b_pts":"103.7"},
+{"season":"2026","week":"14","a":"Joel","a_pts":"99.88","b":"Peetu","b_pts":"118.66"}
 ],
 "fine_log_2026":[
 {"week":"1","gm":"Niko","player":"Colston Loveland","points":"0","type":"Goose egg"},
@@ -150,7 +156,11 @@
 {"week":"12","gm":"Juho","player":"Buccaneers D/ST","points":"-4","type":"Double goose egg"},
 {"week":"12","gm":"Eero","player":"Saquon Barkley","points":"0.7","type":"Goose egg"},
 {"week":"13","gm":"Allu","player":"Jayden Daniels","points":"0.4","type":"Goose egg"},
-{"week":"13","gm":"Eero","player":"Myles Price","points":"0","type":"Unfilled roster"}
+{"week":"13","gm":"Eero","player":"Myles Price","points":"0","type":"Unfilled roster"},
+{"week":"14","gm":"Allu","player":"Bears D/ST","points":"-1","type":"Double goose egg"},
+{"week":"14","gm":"Anton","player":"DeVonta Smith","points":"0","type":"Goose egg"},
+{"week":"14","gm":"Anton","player":"Jake Elliott","points":"0","type":"Goose egg"},
+{"week":"14","gm":"Eero","player":"Parker Washington","points":"0","type":"Unfilled roster"}
 ],
 "weekly_trophies_2026":[
 {"week":"1","most_points_gm":"Joel","most_points":"173.66","least_points_gm":"Jussi","least_points":"93.12","top_player":"Caleb Williams","top_player_pts":"37.26","top_player_gm":"Joel","gm_move_player":"Dallas Goedert","gm_move_pts":"21.7","gm_move_gm":"Peetu","coach_gm":"Makkis","coach_lineup_pct":"100","coach_bench_pts":"19.6","blowout_gm":"Joel","blowout_margin":"70.64","blown_out_gm":"Jose"},
@@ -165,7 +175,8 @@
 {"week":"10","most_points_gm":"Makkis","most_points":"209.26","least_points_gm":"Jose","least_points":"40.22","top_player":"Christian McCaffrey","top_player_pts":"44.3","top_player_gm":"Makkis","gm_move_player":"Dolphins D/ST","gm_move_pts":"15","gm_move_gm":"Juho","coach_gm":"Juho","coach_lineup_pct":"100","coach_bench_pts":"8.6","blowout_gm":"Niko","blowout_margin":"119.26","blown_out_gm":"Jose"},
 {"week":"11","most_points_gm":"Makkis","most_points":"124.9","least_points_gm":"Juho","least_points":"84.28","top_player":"Dak Prescott","top_player_pts":"35.9","top_player_gm":"Anton","gm_move_player":"Cam Ward","gm_move_pts":"22.22","gm_move_gm":"Jose","coach_gm":"Jussi","coach_lineup_pct":"100","coach_bench_pts":"12.52","blowout_gm":"Jussi","blowout_margin":"27.9","blown_out_gm":"Allu"},
 {"week":"12","most_points_gm":"Makkis","most_points":"187.14","least_points_gm":"Jussi","least_points":"79.86","top_player":"Jahmyr Gibbs","top_player_pts":"45.7","top_player_gm":"Niko","gm_move_player":"Commanders D/ST","gm_move_pts":"24","gm_move_gm":"Jan","coach_gm":"Makkis","coach_lineup_pct":"100","coach_bench_pts":"16.4","blowout_gm":"Makkis","blowout_margin":"87.54","blown_out_gm":"Joel"},
-{"week":"13","most_points_gm":"Niko","most_points":"148.92","least_points_gm":"Makkis","least_points":"69.14","top_player":"Justin Jefferson","top_player_pts":"34.4","top_player_gm":"Niko","gm_move_player":"Tyler Allgeier","gm_move_pts":"21.3","gm_move_gm":"Juho","coach_gm":"Niko","coach_lineup_pct":"100","coach_bench_pts":"11.16","blowout_gm":"Niko","blowout_margin":"31.12","blown_out_gm":"Joel"}
+{"week":"13","most_points_gm":"Niko","most_points":"148.92","least_points_gm":"Makkis","least_points":"69.14","top_player":"Justin Jefferson","top_player_pts":"34.4","top_player_gm":"Niko","gm_move_player":"Tyler Allgeier","gm_move_pts":"21.3","gm_move_gm":"Juho","coach_gm":"Niko","coach_lineup_pct":"100","coach_bench_pts":"11.16","blowout_gm":"Niko","blowout_margin":"31.12","blown_out_gm":"Joel"},
+{"week":"14","most_points_gm":"Makkis","most_points":"175.68","least_points_gm":"Anton","least_points":"97.5","top_player":"Jaxon Smith-Njigba","top_player_pts":"38.6","top_player_gm":"Makkis","gm_move_player":"Anthony Richardson Sr.","gm_move_pts":"26.5","gm_move_gm":"Anton","coach_gm":"Joel","coach_lineup_pct":"100","coach_bench_pts":"23.62","blowout_gm":"Makkis","blowout_margin":"73.34","blown_out_gm":"Juho"}
 ],
 "season_trophies_2026":[
 {"trophy":"Highest scoring player of the season","gm":"Niko","detail":"Jahmyr Gibbs 45.7 in week 12","rule_key":"top_player_season"},
@@ -309,14 +320,7 @@
 {"key":"playoff_rounds","value":"Quarterfinal 1 week, semifinal 1 week, final 2 weeks"},
 {"key":"seeding","value":"Record, then points for"}
 ],
-"preview_2026":[
-{"week":"14","a":"Anton","b":"Eero","a_proj":"81.99","b_proj":"93.82","line":"Anton leads 7-6 and won week 8 by 3, but Dak is on bye and there's no backup QB on the roster, so ESPN has Eero by 12. Anton is playing for a seed, Eero for pride and a spoiler."},
-{"week":"14","a":"Oliver","b":"Allu","a_proj":"122.68","b_proj":"124.40","line":"Allu leads 9-6, but Oliver won week 8 by 16 and the 2024 playoff meeting. ESPN has it 124 to 123, a coin flip. Allu has to win and still needs Jussi to beat Niko or a big points swing."},
-{"week":"14","a":"Jose","b":"Jan","a_proj":"103.52","b_proj":"103.88","line":"Jan leads 6-4, but Jose won week 8 by 22 and has won three straight. ESPN has Jan by 0.36, the closest projection of the week. Jan needs this one plus a Jussi upset and an Allu loss."},
-{"week":"14","a":"Juho","b":"Makkis","a_proj":"94.01","b_proj":"118.53","line":"Juho leads 9-7, but Makkis won week 8 by 61. McBride and Allgeier are on bye and ESPN has Makkis by 25. Both are in, so this is about seeding and Makkis forgetting his 69."},
-{"week":"14","a":"Jussi","b":"Niko","a_proj":"100.79","b_proj":"131.06","line":"Niko leads 10-9, Jussi won week 8 by 18. It's a play-in: the loser is out, and Niko is in with a win barring a huge points swing. ESPN has Niko by 30."},
-{"week":"14","a":"Joel","b":"Peetu","a_proj":"94.10","b_proj":"80.21","line":"Peetu leads 4-3 and won week 8 by 52. Win and he's in, lose and he's sweating Niko and Allu on points. Aubrey and Javonte Williams are on bye and Bowers is out, so ESPN has Joel by 14 even with Lamb on bye."}
-],
+"preview_2026":[],
 "power_notes_2026":[
 {"week":"6","gm":"Makkis","blurb":"Most points in the league by 69. The 4-2 record is the only thing keeping this from being a coronation."},
 {"week":"6","gm":"Joel","blurb":"5-1 and the best record, but Makkis just hung 149 on him. The streak is over, the swagger isn't."},
@@ -413,10 +417,22 @@
 {"week":"13","gm":"Juho","blurb":"Beat Jan with the waiver pickup Allgeier on 21.3, GM move of the week, and clinched a playoff spot. Down five anyway: McBride and Allgeier are on bye, Deebo is out and Makkis is next."},
 {"week":"13","gm":"Peetu","blurb":"77.62 and a loss to Anton. Bowers is still out and Aubrey and Javonte Williams are on bye, so the roster projects 96.8. Beat Joel and he's in. Lose and it's points math."},
 {"week":"13","gm":"Jussi","blurb":"Beat Makkis with 78.7 points and a 77% lineup, the most Jussi win possible. Still alive: beat Niko, then pray Allu and Jan lose."},
-{"week":"13","gm":"Eero","blurb":"Lost to Oliver by 7.7 and started Myles Price, who was ruled out, for a 5 euro unfilled roster fine. Officially eliminated. Anton has no QB next week, so the spoiler game is on."}
+{"week":"13","gm":"Eero","blurb":"Lost to Oliver by 7.7 and started Myles Price, who was ruled out, for a 5 euro unfilled roster fine. Officially eliminated. Anton has no QB next week, so the spoiler game is on."},
+{"week":"14","gm":"Makkis","blurb":"175.68, most points of the week, Smith-Njigba on 38.6 for top player, Hubbard on 38.5 and a 73-point demolition of Juho. 11-3 and the 1 seed. Only worry: Tucker Kraft is out and there's no other healthy tight end on the roster. Jan is next."},
+{"week":"14","gm":"Juho","blurb":"Got flattened by 73 and still climbed seven spots. McBride and Allgeier are back from their byes and the roster projects best in the league for the quarterfinal (131.7). ESPN has him by 30 over Anton."},
+{"week":"14","gm":"Oliver","blurb":"Beat Allu 128.44 to 116.16 with Goff on 25.84 and the Seahawks D/ST on 19. 9-5 and the 2 seed. Peetu in the quarterfinal, and ESPN has Peetu by 8. Bye week energy it is not."},
+{"week":"14","gm":"Allu","blurb":"Lost to Oliver, the season is over at 5-9 and the Bears D/ST went minus 1 for 4 euros. Up one anyway because the roster projects third best next week. Consolation bowl vs Eero, ESPN has Allu by 37. Peak."},
+{"week":"14","gm":"Joel","blurb":"Lost to Peetu by 18.8 with a perfect lineup and 23.62 on the bench, so coach of the week in a loss. 7-7 and the 5 seed. Jose in the quarterfinal, ESPN has Joel by 14 if CeeDee Lamb (questionable) plays."},
+{"week":"14","gm":"Peetu","blurb":"Won the play-in: beat Joel 118.66 to 99.88 with Olave on 24.1 and the waiver kicker Jason Sanders on 19.6. 7-7, the 7 seed and up four. Oliver is next and ESPN has Peetu by 8."},
+{"week":"14","gm":"Jose","blurb":"Lost to Jan by 1.02. One point. Still 8-6 and the 4 seed, but Maye and Adams are out, the roster projects 112 and ESPN has Joel by 14 in the quarterfinal. Down three."},
+{"week":"14","gm":"Jan","blurb":"Beat Jose by 1.02 with Josh Allen on 34.14 and snuck in as the 8 seed at 6-8, because he beat Jussi twice. The prize: Makkis. ESPN has it 116 to 115, so nobody laugh yet."},
+{"week":"14","gm":"Niko","blurb":"The play-in went to Jussi, 134.92 to 103.7, and Niko is out at 5-9. Gibbs, Judkins and Loveland are all out now, so the roster fell off a cliff. Down seven, the week's big faller."},
+{"week":"14","gm":"Anton","blurb":"Grabbed Anthony Richardson for the Dak bye and got 26.5 out of him, GM move of the week. Then lost to Eero by 0.14 with DeVonta Smith and Jake Elliott both on zero (6 euros) and the week's lowest score. Still the 3 seed, but ESPN has Juho by 30."},
+{"week":"14","gm":"Jussi","blurb":"Perfect lineup, 134.92, Jameson Williams on 28.5 and Niko knocked out. Still missed the playoffs: Jan has the same 6-8 and beat him twice. Consolation rematch with Niko next."},
+{"week":"14","gm":"Eero","blurb":"Beat Anton by 0.14, the closest win in SPPJ regular-season history, with Kirk Cousins on 2.54. Also started Parker Washington, who didn't play, for 5 more euros. 46 euros in fines, the new league leader. Allu next in the consolation bowl."}
 ],
 "meta_2026":[
-{"key":"updated_at","value":"2026-12-08T08:44:24Z"}
+{"key":"updated_at","value":"2026-12-15T09:24:49Z"}
 ],
 "power_inputs_2026":[
 {"week":"1","gm":"Allu","roster_proj":"119.21","out":"","questionable":""},
@@ -563,18 +579,30 @@
 {"week":"12","gm":"Eero","roster_proj":"78.50","out":"","questionable":""},
 {"week":"12","gm":"Peetu","roster_proj":"116.69","out":"","questionable":""},
 {"week":"12","gm":"Jose","roster_proj":"93.67","out":"","questionable":""},
-{"week":"13","gm":"Allu","roster_proj":"124.38","out":"Bhayshul Tuten","questionable":"Jayden Daniels"},
-{"week":"13","gm":"Jussi","roster_proj":"102.87","out":"","questionable":"Ollie Gordon II"},
-{"week":"13","gm":"Joel","roster_proj":"109.92","out":"De'Zhaun Stribling (IR)","questionable":"Caleb Williams"},
-{"week":"13","gm":"Niko","roster_proj":"131.08","out":"Colston Loveland","questionable":"Jahmyr Gibbs"},
-{"week":"13","gm":"Juho","roster_proj":"104.95","out":"Deebo Samuel Sr.","questionable":"Jordan Addison"},
-{"week":"13","gm":"Anton","roster_proj":"92.60","out":"Jeremiyah Love (IR)","questionable":"Kyren Williams"},
-{"week":"13","gm":"Makkis","roster_proj":"118.94","out":"Tee Higgins","questionable":""},
+{"week":"13","gm":"Allu","roster_proj":"124.38","out":"","questionable":""},
+{"week":"13","gm":"Jussi","roster_proj":"102.87","out":"","questionable":""},
+{"week":"13","gm":"Joel","roster_proj":"109.92","out":"","questionable":""},
+{"week":"13","gm":"Niko","roster_proj":"131.08","out":"","questionable":""},
+{"week":"13","gm":"Juho","roster_proj":"104.95","out":"","questionable":""},
+{"week":"13","gm":"Anton","roster_proj":"92.60","out":"","questionable":""},
+{"week":"13","gm":"Makkis","roster_proj":"118.94","out":"","questionable":""},
 {"week":"13","gm":"Oliver","roster_proj":"122.68","out":"","questionable":""},
-{"week":"13","gm":"Jan","roster_proj":"109.36","out":"Cam Skattebo","questionable":""},
-{"week":"13","gm":"Eero","roster_proj":"95.49","out":"Lamar Jackson (IR), Parker Washington, Myles Price","questionable":""},
-{"week":"13","gm":"Peetu","roster_proj":"96.81","out":"Brock Bowers","questionable":""},
-{"week":"13","gm":"Jose","roster_proj":"108.75","out":"Davante Adams (IR), Drake Maye","questionable":""}
+{"week":"13","gm":"Jan","roster_proj":"109.36","out":"","questionable":""},
+{"week":"13","gm":"Eero","roster_proj":"95.49","out":"","questionable":""},
+{"week":"13","gm":"Peetu","roster_proj":"96.81","out":"","questionable":""},
+{"week":"13","gm":"Jose","roster_proj":"108.75","out":"","questionable":""},
+{"week":"14","gm":"Allu","roster_proj":"126.62","out":"","questionable":""},
+{"week":"14","gm":"Jussi","roster_proj":"107.78","out":"Ollie Gordon II","questionable":"Patrick Mahomes"},
+{"week":"14","gm":"Joel","roster_proj":"125.85","out":"De'Zhaun Stribling (IR)","questionable":"CeeDee Lamb"},
+{"week":"14","gm":"Niko","roster_proj":"107.36","out":"Jahmyr Gibbs, Quinshon Judkins, Colston Loveland","questionable":""},
+{"week":"14","gm":"Juho","roster_proj":"131.66","out":"","questionable":"Deebo Samuel Sr."},
+{"week":"14","gm":"Anton","roster_proj":"105.88","out":"Jeremiyah Love (IR)","questionable":""},
+{"week":"14","gm":"Makkis","roster_proj":"129.57","out":"D'Andre Swift, Tucker Kraft","questionable":""},
+{"week":"14","gm":"Oliver","roster_proj":"120.99","out":"","questionable":"Denzel Boston"},
+{"week":"14","gm":"Jan","roster_proj":"116.60","out":"","questionable":""},
+{"week":"14","gm":"Eero","roster_proj":"94.96","out":"Lamar Jackson (IR), Parker Washington","questionable":""},
+{"week":"14","gm":"Peetu","roster_proj":"123.86","out":"","questionable":"Javonte Williams, Mike Evans"},
+{"week":"14","gm":"Jose","roster_proj":"112.21","out":"Davante Adams (IR), Drake Maye","questionable":"Caleb Douglas"}
 ],
 "live_2026":[],
 "moves_2026":[
@@ -923,7 +951,35 @@
 {"week":"13","gm":"Eero","kind":"Free agent","added":"Eagles D/ST","dropped":"Patriots D/ST","bid":"0"},
 {"week":"13","gm":"Anton","kind":"Free agent","added":"Jake Elliott","dropped":"Evan McPherson","bid":"0"},
 {"week":"13","gm":"Eero","kind":"Free agent","added":"Keaton Mitchell","dropped":"Max Hurleman","bid":"0"},
-{"week":"13","gm":"Eero","kind":"Free agent","added":"Jake Bates","dropped":"Jason Sanders","bid":"0"}
+{"week":"13","gm":"Eero","kind":"Free agent","added":"Jake Bates","dropped":"Jason Sanders","bid":"0"},
+{"week":"14","gm":"Niko","kind":"Waiver","added":"Sione Vaki","dropped":"Trevor Lawrence","bid":"18"},
+{"week":"14","gm":"Jose","kind":"Waiver","added":"Caleb Douglas","dropped":"Michael Pittman Jr.","bid":"8"},
+{"week":"14","gm":"Jan","kind":"Waiver","added":"Browns D/ST","dropped":"Sean Tucker","bid":"3"},
+{"week":"14","gm":"Jussi","kind":"Waiver","added":"Devaughn Vele","dropped":"Chris Boswell","bid":"5"},
+{"week":"14","gm":"Joel","kind":"Waiver","added":"Justice Hill","dropped":"Greg Dulcich","bid":"5"},
+{"week":"14","gm":"Allu","kind":"Waiver","added":"Isiah Pacheco","dropped":"Texans D/ST","bid":"1"},
+{"week":"14","gm":"Joel","kind":"Waiver","added":"Shedeur Sanders","dropped":"Joe Milton III","bid":"2"},
+{"week":"14","gm":"Peetu","kind":"Waiver","added":"Jason Sanders","dropped":"Darren Waller","bid":"1"},
+{"week":"14","gm":"Anton","kind":"Waiver","added":"Anthony Richardson Sr.","dropped":"","bid":"0"},
+{"week":"14","gm":"Peetu","kind":"Waiver","added":"Woody Marks","dropped":"Ameer Abdullah","bid":"1"},
+{"week":"14","gm":"Niko","kind":"Waiver","added":"Raiders D/ST","dropped":"Bengals D/ST","bid":"0"},
+{"week":"14","gm":"Peetu","kind":"Waiver","added":"Joe Mixon","dropped":"Emanuel Wilson","bid":"0"},
+{"week":"14","gm":"Anton","kind":"Waiver","added":"Dylan Sampson","dropped":"","bid":"0"},
+{"week":"14","gm":"Anton","kind":"Free agent","added":"Panthers D/ST","dropped":"Packers D/ST","bid":"0"},
+{"week":"14","gm":"Oliver","kind":"Free agent","added":"Emari Demercado","dropped":"David Montgomery","bid":"0"},
+{"week":"14","gm":"Makkis","kind":"Free agent","added":"Marvin Harrison Jr.","dropped":"Josh Cameron","bid":"0"},
+{"week":"14","gm":"Jan","kind":"Waiver","added":"Emanuel Wilson","dropped":"Corey Kiner","bid":"3"},
+{"week":"14","gm":"Juho","kind":"Waiver","added":"AJ Barner","dropped":"Elic Ayomanor","bid":"0"},
+{"week":"14","gm":"Eero","kind":"Free agent","added":"Colts D/ST","dropped":"Eagles D/ST","bid":"0"},
+{"week":"14","gm":"Eero","kind":"Free agent","added":"Dohnte Meyers","dropped":"Myles Price","bid":"0"},
+{"week":"14","gm":"Jussi","kind":"Free agent","added":"Cade Otton","dropped":"Mike Gesicki","bid":"0"},
+{"week":"14","gm":"Oliver","kind":"Free agent","added":"Jaylen Wright","dropped":"Tre' Harris","bid":"0"},
+{"week":"14","gm":"Peetu","kind":"Free agent","added":"Ameer Abdullah","dropped":"Devin Singletary","bid":"0"},
+{"week":"14","gm":"Jussi","kind":"Waiver","added":"Eagles D/ST","dropped":"Makai Lemon","bid":"0"},
+{"week":"14","gm":"Niko","kind":"Free agent","added":"Audric Estime","dropped":"Samaje Perine","bid":"0"},
+{"week":"14","gm":"Peetu","kind":"Free agent","added":"Josh Cameron","dropped":"Joe Mixon","bid":"0"},
+{"week":"14","gm":"Makkis","kind":"Free agent","added":"Raheim Sanders","dropped":"Chig Okonkwo","bid":"0"},
+{"week":"14","gm":"Oliver","kind":"Free agent","added":"Xavier Hutchinson","dropped":"Emari Demercado","bid":"0"}
 ],
 "gm_moves":[
 {"season":"2014","gm":"Allu","waivers":"","free_agents":"","trades":"","faab":"","draft_pts":"1820"},
@@ -1041,17 +1097,17 @@
 {"season":"2025","gm":"Niko","waivers":"26","free_agents":"26","trades":"0","faab":"100","draft_pts":"2263"},
 {"season":"2025","gm":"Oliver","waivers":"19","free_agents":"43","trades":"0","faab":"100","draft_pts":"2053"},
 {"season":"2025","gm":"Peetu","waivers":"17","free_agents":"19","trades":"0","faab":"87","draft_pts":"2005"},
-{"season":"2026","gm":"Allu","waivers":"13","free_agents":"8","trades":"1","faab":"80","draft_pts":"1664"},
-{"season":"2026","gm":"Anton","waivers":"21","free_agents":"26","trades":"3","faab":"95","draft_pts":"1546"},
-{"season":"2026","gm":"Eero","waivers":"5","free_agents":"19","trades":"0","faab":"33","draft_pts":"1203"},
-{"season":"2026","gm":"Jan","waivers":"8","free_agents":"18","trades":"1","faab":"84","draft_pts":"1263"},
-{"season":"2026","gm":"Joel","waivers":"10","free_agents":"12","trades":"0","faab":"55","draft_pts":"1622"},
-{"season":"2026","gm":"Jose","waivers":"9","free_agents":"7","trades":"0","faab":"87","draft_pts":"1248"},
-{"season":"2026","gm":"Juho","waivers":"15","free_agents":"9","trades":"2","faab":"95","draft_pts":"1400"},
-{"season":"2026","gm":"Jussi","waivers":"19","free_agents":"19","trades":"1","faab":"85","draft_pts":"1035"},
-{"season":"2026","gm":"Makkis","waivers":"3","free_agents":"7","trades":"0","faab":"45","draft_pts":"2163"},
-{"season":"2026","gm":"Niko","waivers":"26","free_agents":"23","trades":"1","faab":"77","draft_pts":"1641"},
-{"season":"2026","gm":"Oliver","waivers":"11","free_agents":"17","trades":"0","faab":"99","draft_pts":"1657"},
-{"season":"2026","gm":"Peetu","waivers":"19","free_agents":"22","trades":"3","faab":"89","draft_pts":"1443"}
+{"season":"2026","gm":"Allu","waivers":"14","free_agents":"8","trades":"1","faab":"81","draft_pts":"1812"},
+{"season":"2026","gm":"Anton","waivers":"23","free_agents":"27","trades":"3","faab":"95","draft_pts":"1638"},
+{"season":"2026","gm":"Eero","waivers":"5","free_agents":"21","trades":"0","faab":"33","draft_pts":"1290"},
+{"season":"2026","gm":"Jan","waivers":"10","free_agents":"18","trades":"1","faab":"90","draft_pts":"1376"},
+{"season":"2026","gm":"Joel","waivers":"12","free_agents":"12","trades":"0","faab":"62","draft_pts":"1738"},
+{"season":"2026","gm":"Jose","waivers":"10","free_agents":"7","trades":"0","faab":"95","draft_pts":"1349"},
+{"season":"2026","gm":"Juho","waivers":"16","free_agents":"9","trades":"2","faab":"95","draft_pts":"1512"},
+{"season":"2026","gm":"Jussi","waivers":"21","free_agents":"20","trades":"1","faab":"90","draft_pts":"1119"},
+{"season":"2026","gm":"Makkis","waivers":"3","free_agents":"9","trades":"0","faab":"45","draft_pts":"2343"},
+{"season":"2026","gm":"Niko","waivers":"28","free_agents":"24","trades":"1","faab":"95","draft_pts":"1786"},
+{"season":"2026","gm":"Oliver","waivers":"11","free_agents":"20","trades":"0","faab":"99","draft_pts":"1806"},
+{"season":"2026","gm":"Peetu","waivers":"22","free_agents":"24","trades":"3","faab":"91","draft_pts":"1543"}
 ]
 }
