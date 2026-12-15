@@ -781,10 +781,10 @@ html.bc-noscroll { overflow: hidden; }
 
   <nav class="bc-tabs" id="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-page="week" aria-selected="true"><span class="bc-tl">This week</span><span class="bc-ts">Week</span></button>
-    <button type="button" role="tab" data-page="standings" aria-selected="false">Standings</button>
+    <button type="button" role="tab" data-page="pool" aria-selected="false">Pool</button>
     <button type="button" role="tab" data-page="fines" aria-selected="false">Fines</button>
     <button type="button" role="tab" data-page="trophies" aria-selected="false">Trophies</button>
-    <button type="button" role="tab" data-page="pool" aria-selected="false">Pool</button>
+    <button type="button" role="tab" data-page="standings" aria-selected="false">Standings</button>
     <button type="button" role="tab" data-group="more" aria-selected="false" aria-haspopup="menu" aria-expanded="false" aria-controls="tabmenu">More<span class="bc-caret" aria-hidden="true">▾</span></button>
   </nav>
   <div class="bc-tabmenu" id="tabmenu" role="menu" aria-label="More" hidden><button type="button" role="menuitem" data-page="records">Records</button><button type="button" role="menuitem" data-page="rivals">Rivals</button><button type="button" role="menuitem" data-page="playoffs">Playoffs</button><button type="button" role="menuitem" data-page="history">History</button><button type="button" role="menuitem" data-page="draft">Draft &amp; waivers</button></div>
@@ -1912,7 +1912,7 @@ dash.calc('fines_ledger', {
   const eur = (v) => v + '€';
   const sortState = {}, SHOW_ALL = {};
   const PHONE = window.matchMedia('(max-width: 620px)');
-  const PAGES = ['week', 'standings', 'fines', 'trophies', 'pool', 'records', 'rivals', 'playoffs', 'history', 'draft'];
+  const PAGES = ['week', 'pool', 'fines', 'trophies', 'standings', 'records', 'rivals', 'playoffs', 'history', 'draft'];
   const state = {week: null, q: '', season: '', page: 'week'};
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE_COLORS = {goose_eur: '#e9c46a', double_eur: '#ff5a6b', unfilled_eur: '#6ea8ff', bench_eur: '#a98bff', season_eur: '#5d6370'};
