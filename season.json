@@ -300,6 +300,14 @@
 {"week":"14","a":"Jussi","b":"Niko"},
 {"week":"14","a":"Joel","b":"Peetu"}
 ],
+"playoff_sched_2026":[
+{"week":"15","round":"Quarterfinal","bracket":"winners","a":"Makkis","a_seed":"1","b":"Jan","b_seed":"8"},
+{"week":"15","round":"Quarterfinal","bracket":"winners","a":"Jose","a_seed":"4","b":"Joel","b_seed":"5"},
+{"week":"15","round":"Quarterfinal","bracket":"winners","a":"Anton","a_seed":"3","b":"Juho","b_seed":"6"},
+{"week":"15","round":"Quarterfinal","bracket":"winners","a":"Oliver","a_seed":"2","b":"Peetu","b_seed":"7"},
+{"week":"15","round":"Consolation","bracket":"consolation","a":"Jussi","a_seed":"9","b":"Niko","b_seed":"10"},
+{"week":"15","round":"Consolation","bracket":"consolation","a":"Eero","a_seed":"11","b":"Allu","b_seed":"12"}
+],
 "divisions_2026":[
 {"gm":"Allu","division":"Keharit"},
 {"gm":"Jussi","division":"Autistit"},
@@ -320,7 +328,14 @@
 {"key":"playoff_rounds","value":"Quarterfinal 1 week, semifinal 1 week, final 2 weeks"},
 {"key":"seeding","value":"Record, then points for"}
 ],
-"preview_2026":[],
+"preview_2026":[
+{"week":"15","a":"Makkis","b":"Jan","a_proj":"120.42","b_proj":"117.25","line":"Jan leads the series 6-4 and beat Makkis in week 2 by 1.24. Kraft and Swift are out and ESPN has Makkis by just 3. Upset alert, mild."},
+{"week":"15","a":"Jose","b":"Joel","a_proj":"110.86","b_proj":"126.63","line":"Joel leads 6-5 and won week 1 by 70, but he limps in on five straight losses. Jose knocked him out of the 2018 playoffs. ESPN still has Joel by 16."},
+{"week":"15","a":"Anton","b":"Juho","a_proj":"102.46","b_proj":"132.10","line":"Anton leads 10-6 and knocked Juho out of the 2018 playoffs. This time ESPN has Juho by 30, the biggest gap of the round, with McBride and Allgeier back from their byes."},
+{"week":"15","a":"Oliver","b":"Peetu","a_proj":"118.51","b_proj":"123.58","line":"Peetu leads 6-4, won week 12 by 44 and beat Oliver twice in the 2023 placement games. ESPN has Peetu by 5, so the 2 seed is the underdog."},
+{"week":"15","a":"Jussi","b":"Niko","a_proj":"107.16","b_proj":"118.89","line":"Series tied 10-10. Jussi knocked Niko out in week 14 and now they run it back for pride. ESPN has Niko by 12, even without Gibbs."},
+{"week":"15","a":"Eero","b":"Allu","a_proj":"99.67","b_proj":"126.61","line":"Allu leads 7-3, but Eero beat him in the 2022 final. Now it's the consolation bracket and ESPN has Allu by 27. How the mighty have fallen, both of them."}
+],
 "power_notes_2026":[
 {"week":"6","gm":"Makkis","blurb":"Most points in the league by 69. The 4-2 record is the only thing keeping this from being a coronation."},
 {"week":"6","gm":"Joel","blurb":"5-1 and the best record, but Makkis just hung 149 on him. The streak is over, the swagger isn't."},
@@ -432,7 +447,7 @@
 {"week":"14","gm":"Eero","blurb":"Beat Anton by 0.14, the closest win in SPPJ regular-season history, with Kirk Cousins on 2.54. Also started Parker Washington, who didn't play, for 5 more euros. 46 euros in fines, the new league leader. Allu next in the consolation bowl."}
 ],
 "meta_2026":[
-{"key":"updated_at","value":"2026-12-15T09:24:49Z"}
+{"key":"updated_at","value":"2026-12-15T19:34:56Z"}
 ],
 "power_inputs_2026":[
 {"week":"1","gm":"Allu","roster_proj":"119.21","out":"","questionable":""},

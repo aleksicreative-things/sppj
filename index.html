@@ -33,8 +33,8 @@ html,body{margin:0;background:#06070a;}
     setLink() {}, params: () => ({})
   };
   window.__sppjRun = () => {
-    const load = (f) => fetch(f + '?v=' + Date.now(), {cache: 'no-store'}).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
-    Promise.all([load('history.json'), load('season.json'), load('archive.json').catch(() => ({}))]).then(([h, s, ar]) => {
+    const load = (f, fresh) => fetch(fresh ? f + '?v=' + Date.now() : f, fresh ? {cache: 'no-store'} : {}).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+    Promise.all([load('history.json'), load('season.json', true), load('archive.json').catch(() => ({}))]).then(([h, s, ar]) => {
       raw = {...h, ...ar, ...s, games: h.games.concat(s.games)};
       for (const [id, o] of calcs) { try { out[id] = o.fn(...o.inputs.map(get)); } catch (e) { console.error(id, e); } }
       ready = true; cbs.forEach((f) => f());
@@ -125,6 +125,9 @@ html,body{margin:0;background:#06070a;}
 .bc-tabs button:focus-visible { outline: 1px solid var(--bc-fg); outline-offset: -4px; border-radius: 6px; }
 .bc-page { display: grid; gap: 34px; min-width: 0; }
 .bc-page[hidden] { display: none; }
+#chart-pool, #chart-pool-line { position: relative; }
+#tbl-pool td.bc-strong { font-weight: 700; }
+.bc[data-theme="light"] svg [fill="#e9c46b"] { fill: #a87a00; }
 
 /* Section headers */
 .bc-seg { display: grid; gap: 12px; min-width: 0; }
@@ -499,6 +502,18 @@ html.bc-noscroll { overflow: hidden; }
   background: radial-gradient(60% 38% at 100% 0%, rgba(225, 17, 42, .07), transparent 70%), var(--bc-bg);
 }
 .bc[data-theme="light"] .bc-tabs { background: rgba(243, 244, 247, .86); }
+/* v12: bigger tabs */
+.bc-caret { display: inline-block; margin-left: 6px; font-size: .8em; opacity: .7; transform: translateY(-1px); }
+.bc-tabs button[aria-expanded="true"] .bc-caret { transform: translateY(-1px) rotate(180deg); }
+.bc-tabmenu { position: fixed; z-index: 30; width: max-content; min-width: 200px; max-width: calc(100vw - 16px); margin: 0; padding: 6px; display: grid; gap: 2px; background: #12141b; border: 1px solid var(--bc-line2); border-radius: 12px; box-shadow: 0 16px 40px rgba(0, 0, 0, .55); }
+.bc-tabmenu button { text-align: left; font-family: var(--bc-disp); font-size: 16px; font-weight: 600; color: var(--bc-muted); background: transparent; border: 0; border-radius: 8px; padding: 11px 14px; cursor: pointer; }
+.bc-tabmenu button:hover, .bc-tabmenu button:focus-visible { background: var(--bc-s2); color: var(--bc-fg); outline: none; }
+.bc-tabmenu button[aria-current="true"] { color: var(--bc-fg); box-shadow: inset 3px 0 0 var(--bc-red); }
+.bc[data-theme="light"] .bc-tabmenu { background: #fff; box-shadow: 0 16px 40px rgba(10, 14, 30, .16); }
+.bc .bc-tabs { gap: 2px; }
+.bc .bc-tabs button { font-family: var(--bc-disp); font-size: 17px; font-weight: 600; letter-spacing: -.005em; padding: 17px 18px 16px; }
+.bc .bc-tabs button[aria-selected="true"]::after { left: 18px; right: 18px; height: 3px; }
+@media (max-width: 620px) { .bc .bc-tabs button { font-size: 15.5px; padding: 15px 13px 14px; } .bc .bc-tabs button[aria-selected="true"]::after { left: 13px; right: 13px; } }
 .bc[data-theme="light"] .bc-table th, .bc[data-theme="light"] .bc-modal-card, .bc[data-theme="light"] .bc-tip,
 .bc[data-theme="light"] .bc-tools input, .bc[data-theme="light"] .bc-tools select, .bc[data-theme="light"] #fin-vs, .bc[data-theme="light"] .bc-me-pick select { background: #fff; }
 .bc[data-theme="light"] .bc-stat, .bc[data-theme="light"] .bc-card, .bc[data-theme="light"] .bc-game, .bc[data-theme="light"] .bc-award, .bc[data-theme="light"] .bc-champ,
@@ -661,6 +676,82 @@ html.bc-noscroll { overflow: hidden; }
   .bc-table.bc-has-d .bc-chev { display: table-cell; width: 14px; padding-left: 0; color: var(--bc-dim); font-size: 12px; text-align: right; }
   .bc-table.bc-has-d tr.bc-open .bc-chev { color: var(--bc-fg); }
 }
+
+/* ===== v13: flow and readability ===== */
+.bc:not([data-page="week"]):not([data-page="fines"]) .bc-hero { display: none; }
+.bc { --bc-dim: #7f8693; }
+.bc[data-theme="light"] { --bc-dim: #687080; }
+.bc .bc-k, .bc .bc-table th, .bc .bc-pv-k, .bc .bc-pr-mv, .bc .bc-conf-tag, .bc .bc-pill, .bc .bc-game-foot, .bc .bc-form i,
+.bc .bc-pr-score span, .bc .bc-pr-nums, .bc .bc-pv-rec, .bc .bc-pv-more, .bc .bc-game-row .bc-rec, .bc .bc-conf-h span, .bc .bc-fs span,
+.bc .bc-avail, .bc .bc-pick-r span, .bc .bc-pick-p .bc-pick-s, .bc .bc-luckseasons h4, .bc .bc-pf-h, .bc .bc-ticker-label,
+.bc .bc-tip .bc-tip-k, .bc .bc-vs-score small, .bc .bc-info { font-size: 11px; }
+.bc .bc-chip, .bc .bc-weeks button, .bc .bc-copy, .bc .bc-rules-btn, .bc .bc-split, .bc .bc-path, .bc .bc-pr-meta, .bc .bc-pv-pct,
+.bc .bc-name-row b, .bc .bc-champ .bc-yr, .bc .bc-me-pick, .bc .bc-me-pick select { font-size: 12px; }
+.bc .bc-szn { font-size: 10px; }
+.bc .bc-table th { letter-spacing: .06em; }
+.bc .bc-table th button { display: inline-flex; align-items: center; min-height: 30px; }
+.bc .bc-weeks button { min-height: 34px; padding: 7px 13px; }
+.bc .bc-chips button, .bc .bc-fin-pick button { min-height: 34px; }
+.bc .bc-info { padding: 7px 12px; }
+.bc .bc-rules-btn { padding: 7px 12px; }
+.bc .bc-hl-arrow { min-width: 36px; min-height: 36px; }
+/* who are you */
+.bc-who-card { display: grid; gap: 12px; }
+.bc-who-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.bc-who-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px; min-height: 84px; background: var(--bc-s1); border: 1px solid var(--bc-line); border-radius: 12px; color: var(--bc-fg); font-family: var(--bc-disp); font-size: 15px; font-weight: 600; cursor: pointer; }
+.bc-who-btn:hover, .bc-who-btn:focus-visible { border-color: var(--gm); background: color-mix(in srgb, var(--gm) 12%, transparent); outline: none; }
+.bc-who-btn .bc-badge.lg { width: 36px; height: 36px; }
+.bc-who-skip { justify-self: start; font: inherit; font-size: 13px; color: var(--bc-muted); background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* playoff cards in Up next */
+.bc-pv-round { font-family: var(--bc-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--bc-gold); margin-bottom: 8px; }
+.bc-pv.cons .bc-pv-round { color: var(--bc-muted); }
+.bc-pv.po { border-color: color-mix(in srgb, var(--bc-gold) 30%, var(--bc-line)); }
+.bc[data-theme="light"] .bc-pv-round { color: #a87a00; }
+.bc[data-theme="light"] .bc-pv.cons .bc-pv-round { color: var(--bc-muted); }
+.bc-pv-link { margin-top: 10px; font: inherit; font-size: 14px; font-weight: 600; color: var(--bc-fg); background: none; border: 1px solid var(--bc-line2); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.bc-pv-link:hover { border-color: var(--bc-fg); }
+@media (max-width: 620px) {
+  .bc .bc-hero .bc-stat:not(.bc-purse) .bc-k { font-size: 11px; }
+  .bc .bc-szn { display: none; }
+  .bc-who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bc-who-btn { min-height: 78px; font-size: 14px; }
+  /* compact headline banner */
+  .bc .bc-hl-slide { padding: 14px 14px 46px; column-gap: 12px; }
+  .bc .bc-hl-pic { margin-top: 0; }
+  .bc .bc-hl-pic .bc-badge, .bc .bc-hl-pic .bc-hl-icon { width: 38px; height: 38px; font-size: 12px; }
+  .bc .bc-hl-tag { margin-bottom: 6px; font-size: 11px; padding: 4px 8px; }
+  .bc .bc-hl-title { font-size: 18px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bc .bc-hl-dek { display: none; }
+  .bc .bc-hl-nav { left: 14px; right: 10px; bottom: 8px; }
+  /* tabs: all six fit without scrolling */
+  .bc .bc-tabs { gap: 0; }
+  .bc .bc-tabs button { flex: 1 0 auto; font-size: 15px; padding: 14px 5px 13px; }
+  .bc .bc-tabs button[aria-selected="true"]::after { left: 5px; right: 5px; }
+  .bc .bc-caret { margin-left: 3px; }
+  .bc .bc-tl { display: none; }
+  .bc .bc-ts { display: inline; }
+}
+@media (max-width: 374px) {
+  .bc .bc-tabs button { font-size: 14px; padding: 13px 4px 12px; }
+  .bc .bc-tabs button[aria-selected="true"]::after { left: 4px; right: 4px; }
+}
+.bc-ts { display: none; }
+.bc .bc-me-pick > span { display: none; }
+@media (max-width: 620px) { .bc .bc-hero .bc-stat:not(.bc-purse) .bc-k { letter-spacing: .03em; white-space: nowrap; } }
+
+/* ===== v14: polish ===== */
+.bc .bc-go { cursor: pointer; }
+.bc #hero .bc-stat.bc-go { transition: background .15s; }
+.bc #hero .bc-stat.bc-go:hover, .bc #hero .bc-stat.bc-go:focus-visible { background: var(--bc-s2); outline: none; }
+.bc .bc-award { cursor: pointer; transition: border-color .15s; }
+.bc .bc-award:hover { border-color: var(--bc-line2); }
+.bc .bc-hl-slide.bc-go:hover .bc-hl-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bc .bc-showall { display: block; margin: 10px auto 0; }
+.bc .bc-weeks.bc-wstep { align-items: center; gap: 8px; overflow: visible; }
+.bc .bc-wstep .bc-wk-arrow { min-width: 40px; min-height: 40px; padding: 0; font-family: var(--bc-disp); font-size: 22px; line-height: 1; letter-spacing: 0; border-radius: 999px; display: grid; place-items: center; }
+.bc .bc-wstep .bc-wk-arrow:disabled { opacity: .3; cursor: default; }
+.bc .bc-wstep .bc-wk-now { font-family: var(--bc-disp); font-size: 17px; font-weight: 700; color: var(--bc-fg); min-width: 84px; text-align: center; }
+.bc .bc-wstep .bc-wk-latest { min-height: 34px; margin-left: 4px; }
 </style>
 
 
@@ -668,7 +759,7 @@ html.bc-noscroll { overflow: hidden; }
   <div class="bc-top" id="top">
     <div class="bc-bug"><span>SPPJ</span></div>
     <h1 class="bc-title">League Hub</h1>
-    <div class="bc-top-r"><div class="bc-chip"><i class="bc-dot"></i><span>Through week</span><b id="bc-week" data-source="weekly_trophies_2026" data-field="week">…</b><span>· 2026</span><span class="bc-upd" id="bc-upd" data-source="meta_2026"></span></div><label class="bc-me-pick"><span>My team</span><select id="me-pick" aria-label="My team"><option value="">Pick</option></select></label><button type="button" class="bc-rules-btn bc-theme-btn" id="theme-btn" aria-label="Switch between light and dark">Light</button><button type="button" class="bc-rules-btn" id="open-rules">Rules</button></div>
+    <div class="bc-top-r"><div class="bc-chip"><i class="bc-dot"></i><span>Through week</span><b id="bc-week" data-source="weekly_trophies_2026" data-field="week">…</b><span>· 2026</span><span class="bc-upd" id="bc-upd" data-source="meta_2026"></span></div><label class="bc-me-pick"><span>My team</span><select id="me-pick" aria-label="My team"><option value="">My team</option></select></label><button type="button" class="bc-rules-btn bc-theme-btn" id="theme-btn" aria-label="Switch between light and dark">Light</button><button type="button" class="bc-rules-btn" id="open-rules">Rules</button></div>
   </div>
 
   <section class="bc-hl" id="hl" aria-roledescription="carousel" aria-label="Headlines" data-source="fine_log weekly_trophies_2026 fines_by_gm purse_by_week">
@@ -689,19 +780,21 @@ html.bc-noscroll { overflow: hidden; }
   </section>
 
   <nav class="bc-tabs" id="tabs" role="tablist" aria-label="Sections">
-    <button type="button" role="tab" data-page="week" aria-selected="true">This week</button>
+    <button type="button" role="tab" data-page="week" aria-selected="true"><span class="bc-tl">This week</span><span class="bc-ts">Week</span></button>
+    <button type="button" role="tab" data-page="standings" aria-selected="false">Standings</button>
     <button type="button" role="tab" data-page="fines" aria-selected="false">Fines</button>
     <button type="button" role="tab" data-page="trophies" aria-selected="false">Trophies</button>
-    <button type="button" role="tab" data-page="standings" aria-selected="false">Standings</button>
-    <button type="button" role="tab" data-page="history" aria-selected="false">History</button>
-    <button type="button" role="tab" data-page="records" aria-selected="false">Records</button>
-    <button type="button" role="tab" data-page="rivals" aria-selected="false">Rivals</button>
-    <button type="button" role="tab" data-page="playoffs" aria-selected="false">Playoffs</button>
-    <button type="button" role="tab" data-page="draft" aria-selected="false">Draft &amp; waivers</button>
+    <button type="button" role="tab" data-page="pool" aria-selected="false">Pool</button>
+    <button type="button" role="tab" data-group="more" aria-selected="false" aria-haspopup="menu" aria-expanded="false" aria-controls="tabmenu">More<span class="bc-caret" aria-hidden="true">▾</span></button>
   </nav>
+  <div class="bc-tabmenu" id="tabmenu" role="menu" aria-label="More" hidden><button type="button" role="menuitem" data-page="records">Records</button><button type="button" role="menuitem" data-page="rivals">Rivals</button><button type="button" role="menuitem" data-page="playoffs">Playoffs</button><button type="button" role="menuitem" data-page="history">History</button><button type="button" role="menuitem" data-page="draft">Draft &amp; waivers</button></div>
 
   <!-- THIS WEEK -->
   <div class="bc-page" id="page-week" role="tabpanel">
+    <section class="bc-seg" id="who-seg" hidden>
+      <div class="bc-seg-h"><h2>Who are you?</h2><p>Pick your team once and this page puts you first</p></div>
+      <div class="bc-card bc-who-card"><div class="bc-who-grid" id="who-grid"></div><button type="button" class="bc-who-skip" id="who-skip">Not now</button></div>
+    </section>
     <section class="bc-seg" id="me-seg" hidden>
       <div class="bc-seg-h"><h2 id="me-title">Your week</h2><p id="me-sub">Change your team in the header</p></div>
       <div class="bc-me-card" id="me-card"></div>
@@ -709,6 +802,7 @@ html.bc-noscroll { overflow: hidden; }
     <section class="bc-seg">
       <div class="bc-seg-h"><h2 id="preview-title">Up next</h2><p id="preview-sub">Tap a matchup for the details</p></div>
       <div class="bc-pv-grid" id="preview-cards" data-source="schedule_2026 preview_2026 results_2026"></div>
+      <button type="button" class="bc-pv-link" id="pv-bracket" hidden>Past playoff brackets ›</button>
     </section>
     <section class="bc-seg">
       <div class="bc-seg-h"><h2 id="week-title">Week recap</h2><p>Scores, awards and who paid</p></div>
@@ -719,6 +813,7 @@ html.bc-noscroll { overflow: hidden; }
     <section class="bc-seg">
       <div class="bc-seg-h"><h2>Awards</h2><p>Trophy points handed out this week</p></div>
       <div class="bc-awards seven" id="week-awards" data-source="weekly_trophies_2026"></div>
+      <button type="button" class="bc-pv-link" data-go="trophies">Trophy board ›</button>
     </section>
     <section class="bc-seg">
       <div class="bc-seg-h"><h2>Fines this week</h2><p id="week-sub">Into the purse</p></div>
@@ -726,6 +821,7 @@ html.bc-noscroll { overflow: hidden; }
         <div class="bc-scroll"><table class="bc-table" id="tbl-week-fines" data-source="fine_log" data-row-key="week,gm,player"><thead></thead><tbody></tbody></table></div>
         <div class="bc-clean" id="week-clean" hidden>A clean week. Nobody paid a cent.</div>
       </div>
+      <button type="button" class="bc-pv-link" data-go="fines">All fines ›</button>
     </section>
   </div>
 
@@ -777,6 +873,51 @@ html.bc-noscroll { overflow: hidden; }
           <div id="rule-fines" data-source="rules"></div>
         </div>
       </div>
+    </section>
+  </div>
+
+  <!-- PLAYOFF POOL -->
+  <div class="bc-page" id="page-pool" role="tabpanel" hidden>
+    <section class="bc-seg">
+      <div class="bc-seg-h"><h2>Playoff pool</h2><p>Everyone against their own average</p></div>
+      <div class="bc-tiles4" id="pool-tiles">
+        <div class="bc-stat" style="--accent: var(--bc-gold)"><div class="bc-k">The pot</div><div class="bc-v bc-money" id="pool-pot">120€</div><div class="bc-s" id="pool-pot-sub">10€ each, winner takes all</div></div>
+        <div class="bc-stat" style="--accent: var(--bc-green)"><div class="bc-k">Leader</div><div class="bc-v" id="pool-lead">…</div><div class="bc-s" id="pool-lead-sub"></div></div>
+        <div class="bc-stat" style="--accent: var(--bc-blue)"><div class="bc-k">Weeks played</div><div class="bc-v" id="pool-weeks">…</div><div class="bc-s" id="pool-weeks-sub">Weeks 15 to 18</div></div>
+        <div class="bc-stat"><div class="bc-k" id="pool-x-k">Best week</div><div class="bc-v" id="pool-x">…</div><div class="bc-s" id="pool-x-sub"></div></div>
+      </div>
+    </section>
+    <section class="bc-seg">
+      <div class="bc-seg-h"><h2 id="pool-race-title">The race</h2><p id="pool-race-sub">Score against your own regular season</p></div>
+      <div class="bc-card">
+        <p class="bc-note">Every GM is up against their own regular-season average (weeks 1 to 14), so the best roster gets no head start. Your score is your average over the playoff weeks played so far compared with that number: +10% means you're scoring 10% above your own average. Bars to the right are beating their average, bars to the left are not. Highest score after week 18 takes the 120€.</p>
+        <div class="bc-chart" id="chart-pool" data-source="pool_race"></div>
+      </div>
+    </section>
+    <section class="bc-seg" id="pool-line-seg" hidden>
+      <div class="bc-seg-h"><h2>How the race has moved</h2><p>Score after each week</p></div>
+      <div class="bc-card">
+        <p class="bc-note">Each line is one GM's running score after every playoff week, starting from zero. The top three and your own team are drawn bold. Hover or tap a line to pick it out.</p>
+        <div class="bc-chart" id="chart-pool-line" data-source="pool_race"></div>
+      </div>
+    </section>
+    <section class="bc-seg">
+      <div class="bc-seg-h"><h2>Pool table</h2><p>Week by week</p></div>
+      <div class="bc-card">
+        <p class="bc-note">To beat is the regular-season average. Each week shows the starting lineup score, hover it for the percentage. Ties go to the best single week, then to total points.</p>
+        <div class="bc-scroll"><table class="bc-table" id="tbl-pool" data-source="pool_race" data-row-key="gm"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+    <section class="bc-seg">
+      <div class="bc-seg-h"><h2>Pool rules</h2><p>Separate from the main pot</p></div>
+      <div class="bc-card"><div class="bc-rules">
+        <div class="bc-rule"><span>Entry, all 12 GMs, already in the league account</span><b class="bc-money">10€</b></div>
+        <div class="bc-rule"><span>Winner: biggest % above your own week 1 to 14 average over weeks 15 to 18</span><b class="bc-money">120€</b></div>
+        <div class="bc-rule"><span>Your starting lineup counts every week, playoffs, consolation or no game</span><b>Weeks 15 to 18</b></div>
+        <div class="bc-rule"><span>Weeks 17 and 18 count as two separate weeks</span><b>4 weeks</b></div>
+        <div class="bc-rule"><span>Tiebreaker: best single week, then total points</span><b></b></div>
+        <div class="bc-rule"><span>Normal fines still apply exactly as before, nothing changes there</span><b></b></div>
+      </div></div>
     </section>
   </div>
 
@@ -1542,6 +1683,37 @@ dash.calc('results_2026', {
   }
 });
 
+dash.calc('pool_race', {
+  inputs: ['results_2026', 'pool_2026'],
+  title: 'Playoff pool race',
+  description: "Each GM's playoff weeks (15 to 18) against their own regular-season average. Score = playoff average divided by the week 1 to 14 average, minus 1, in %. Ranked by score, then best single week, then total points.",
+  fn: (results, pool) => {
+    const FIRST = 15, LAST = 18;
+    const base = {};
+    (results || []).filter((r) => r.week < FIRST).forEach((r) => { (base[r.gm] || (base[r.gm] = [])).push(r.pts); });
+    const rows = (pool || []).map((r) => ({week: Number(r.week), gm: r.gm, pts: Number(r.pts)}))
+      .filter((r) => r.week >= FIRST && r.week <= LAST && Number.isFinite(r.pts) && base[r.gm]);
+    const weeks = [...new Set(rows.map((r) => r.week))].sort((a, b) => a - b);
+    const out = Object.keys(base).map((gm) => {
+      const avg = d3.mean(base[gm]);
+      const mine = rows.filter((r) => r.gm === gm).sort((a, b) => a.week - b.week);
+      const o = {gm, base: avg, n: mine.length, total: Math.round(d3.sum(mine, (r) => r.pts) * 100) / 100, weeks, path: []};
+      let run = 0;
+      mine.forEach((r, i) => {
+        o['w' + r.week] = r.pts; o['p' + r.week] = (r.pts / avg - 1) * 100;
+        run += r.pts; o.path.push({week: r.week, pct: (run / (i + 1) / avg - 1) * 100});
+      });
+      o.avg = mine.length ? o.total / mine.length : null;
+      o.score = mine.length ? (o.total / mine.length / avg - 1) * 100 : null;
+      o.best = mine.length ? d3.max(mine, (r) => (r.pts / avg - 1) * 100) : null;
+      return o;
+    });
+    const played = out.filter((o) => o.score != null).sort((a, b) => b.score - a.score || b.best - a.best || b.total - a.total);
+    played.forEach((o, i) => { o.rank = i + 1; });
+    return played.concat(out.filter((o) => o.score == null).sort((a, b) => b.base - a.base));
+  }
+});
+
 dash.calc('power_rankings', {
   inputs: ['results_2026', 'power_notes_2026', 'power_inputs_2026', 'schedule_2026'],
   title: 'Power rankings',
@@ -1738,9 +1910,9 @@ dash.calc('fines_ledger', {
   const signed = (v) => (v > 0 ? '+' : '') + f1(v);
   const signedInt = (v) => (v > 0 ? '+' : '') + v;
   const eur = (v) => v + '€';
-  const sortState = {};
+  const sortState = {}, SHOW_ALL = {};
   const PHONE = window.matchMedia('(max-width: 620px)');
-  const PAGES = ['week', 'fines', 'trophies', 'standings', 'history', 'records', 'rivals', 'playoffs', 'draft'];
+  const PAGES = ['week', 'standings', 'fines', 'trophies', 'pool', 'records', 'rivals', 'playoffs', 'history', 'draft'];
   const state = {week: null, q: '', season: '', page: 'week'};
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE_COLORS = {goose_eur: '#e9c46a', double_eur: '#ff5a6b', unfilled_eur: '#6ea8ff', bench_eur: '#a98bff', season_eur: '#5d6370'};
@@ -1839,7 +2011,8 @@ dash.calc('fines_ledger', {
     });
     if (hasD) tr.appendChild(el('th', 'bc-chev'));
     thead.appendChild(tr);
-    sorted.forEach((r) => {
+    const lim = opts.limit && !SHOW_ALL[tbl.id] ? opts.limit : Infinity;
+    sorted.slice(0, lim).forEach((r) => {
       const row = document.createElement('tr');
       if (keyFn) row.setAttribute('data-key', keyFn(r));
       if (opts.hl && opts.hl(r)) row.classList.add('bc-lead');
@@ -1868,6 +2041,14 @@ dash.calc('fines_ledger', {
       }
       tbody.appendChild(row);
     });
+    const wrap = tbl.closest('.bc-scroll') || tbl;
+    let more = document.getElementById(tbl.id + '-all');
+    if (opts.limit && rows.length > opts.limit) {
+      if (!more) { more = el('button', 'bc-pv-link bc-showall'); more.type = 'button'; more.id = tbl.id + '-all'; wrap.after(more); }
+      more.hidden = false;
+      more.textContent = SHOW_ALL[tbl.id] ? 'Show fewer' : 'Show all ' + rows.length;
+      more.onclick = () => { SHOW_ALL[tbl.id] = !SHOW_ALL[tbl.id]; drawTable(tbl, rows, cols, keyFn, defaultSort, opts); if (!SHOW_ALL[tbl.id]) wrap.scrollIntoView({block: 'nearest'}); };
+    } else if (more) more.hidden = true;
   }
   const gmCol = {field: 'gm', sortKey: 'gm', label: 'GM', left: true, firstDir: 'asc', cell: gmCell};
 
@@ -2044,6 +2225,7 @@ dash.calc('fines_ledger', {
     items.push({tag: 'Most wanted', c: C.fine, gm: top.gm, title: `${top.gm} owes ${eur(top.total_eur)} and counting`, dek: 'Top of the fines table.'});
     items.push({tag: 'Purse', c: C.gold, gm: null, title: `The winner's purse is up to ${eur(p.purse_eur)}`, dek: `+${eur(p.week_fines_eur)} in week ${p.week}. Every fine makes the champion richer.`});
 
+    items.forEach((it) => { it.go = /^(Fine|Most wanted|Purse)/.test(it.tag) ? 'fines' : /^(Top player|GM move|Coach)/.test(it.tag) ? 'trophies' : 'recap'; });
     const box = document.getElementById('hl');
     track.replaceChildren(...items.map((it, k) => {
       const sl = el('article', 'bc-hl-slide'); sl.setAttribute('role', 'group'); sl.setAttribute('aria-roledescription', 'slide'); sl.setAttribute('aria-label', `${k + 1} of ${items.length}`);
@@ -2051,6 +2233,7 @@ dash.calc('fines_ledger', {
       if (it.gm) pic.append(badge(it.gm)); else pic.append(el('span', 'bc-hl-icon', '€'));
       const tag = el('span', 'bc-hl-tag', it.tag); tag.style.setProperty('--tag', it.c);
       sl.append(pic, tag, el('h2', 'bc-hl-title', it.title), el('p', 'bc-hl-dek', it.dek));
+      sl.classList.add('bc-go'); sl.addEventListener('click', (ev) => { if (ev.target.closest('.bc-badge, .bc-who, button, a')) return; goTo(it.go); });
       return sl;
     }));
     const dots = document.getElementById('hl-dots');
@@ -2120,11 +2303,15 @@ dash.calc('fines_ledger', {
     const weeks = wt.data.map((w) => String(w.week)).sort((a, b) => Number(a) - Number(b));
     if (!state.week || !weeks.includes(state.week)) state.week = weeks[weeks.length - 1];
     const tabs = document.getElementById('week-tabs');
-    tabs.replaceChildren(...weeks.map((w) => {
-      const b = el('button', null, 'Week ' + w); b.type = 'button'; b.setAttribute('aria-pressed', String(w === state.week));
-      b.addEventListener('click', () => { state.week = w; drawWeekPage(); });
-      return b;
-    }));
+    {
+      const ix = weeks.indexOf(state.week);
+      const step = (d, label, txt) => { const b = el('button', 'bc-wk-arrow', txt); b.type = 'button'; b.setAttribute('aria-label', label);
+        const to = weeks[ix + d]; b.disabled = !to; b.addEventListener('click', () => { if (to) { state.week = to; drawWeekPage(); } }); return b; };
+      const lab = el('span', 'bc-wk-now', 'Week ' + state.week);
+      const kids = [step(-1, 'Previous week', '\u2039'), lab, step(1, 'Next week', '\u203a')];
+      if (ix !== weeks.length - 1) { const back = el('button', 'bc-wk-latest', 'Latest'); back.type = 'button'; back.addEventListener('click', () => { state.week = weeks[weeks.length - 1]; drawWeekPage(); }); kids.push(back); }
+      tabs.classList.add('bc-wstep'); tabs.replaceChildren(...kids);
+    }
     const w = wt.data.find((x) => String(x.week) === state.week);
     document.getElementById('week-title').textContent = `Week ${state.week} recap`;
 
@@ -2337,7 +2524,7 @@ dash.calc('fines_ledger', {
       {field: 'luck', sortKey: 'luck', label: 'Luck', fmt: signed, sign: true, d: true},
       {field: 'best_week', sortKey: 'best_week', label: 'Best week', cell: (td, v, r) => { td.textContent = f2(v) + (r.best_week_no ? '  wk ' + r.best_week_no : ''); }, d: true},
       {field: 'final_rank', sortKey: 'final_rank', label: 'Finish', firstDir: 'asc', empty: 'Live', fmt: (v) => ord(Number(v))}
-    ], (r) => encodeURIComponent(r.season) + ',' + encodeURIComponent(r.gm), {key: 'season', dir: 'desc'});
+    ], (r) => encodeURIComponent(r.season) + ',' + encodeURIComponent(r.gm), {key: 'season', dir: 'desc'}, {limit: 10});
   }
 
   // ---------- HISTORY ----------
@@ -2922,8 +3109,13 @@ dash.calc('fines_ledger', {
     const pvRows = pv.status === 'ok' ? pv.data : [];
     const pvWeek = pvRows.length ? Math.max(...pvRows.map((r) => Number(r.week))) : 0;
     const week = pvWeek > lastWeek ? pvWeek : lastWeek + 1;
-    const games = sc.data.filter((m) => Number(m.week) === week);
-    document.getElementById('preview-title').textContent = 'Up next: week ' + week;
+    let games = sc.data.filter((m) => Number(m.week) === week);
+    const psd = dash.data('playoff_sched_2026');
+    const isPO = !games.length && psd.status === 'ok' && psd.data.some((m) => Number(m.week) === week);
+    if (isPO) games = psd.data.filter((m) => Number(m.week) === week).slice().sort((a, b) => (a.bracket === 'winners' ? 0 : 1) - (b.bracket === 'winners' ? 0 : 1));
+    const poRound = isPO ? (games.find((m) => m.bracket === 'winners') || games[0]).round : '';
+    document.getElementById('preview-title').textContent = isPO ? 'Up next: ' + (poRound === 'Final' ? 'the final' : poRound.toLowerCase() + 's') + ', week ' + week : 'Up next: week ' + week;
+    const pvLink = document.getElementById('pv-bracket'); if (pvLink) pvLink.hidden = !isPO;
     if (!games.length) { box.replaceChildren(el('div', 'bc-clean', 'Regular season is done. Playoff matchups coming soon.')); document.getElementById('preview-sub').textContent = 'Playoffs'; return; }
     const st = Object.fromEntries(ts.data.map((r) => [r.gm, r]));
     const ppg = {};
@@ -2966,7 +3158,7 @@ dash.calc('fines_ledger', {
       else k.append(el('span', null, gotProj ? 'ESPN proj' : 'Season avg'), el('b', null, lead));
       const row = (g, proj, pr, now) => {
         const r = el('div', 'bc-pv-row ' + (pr >= 0.5 ? 'fav' : 'dog'));
-        const nm = el('div', 'bc-pv-nm', g); nm.appendChild(el('span', 'bc-pv-rec', st[g] ? `${st[g].record} · ${ordShort(st[g].rank)}` : ''));
+        const sd = g === m.a ? m.a_seed : g === m.b ? m.b_seed : ''; const nm = el('div', 'bc-pv-nm', g); nm.appendChild(el('span', 'bc-pv-rec', st[g] ? (sd ? `${ordShort(Number(sd))} seed · ${st[g].record}` : `${st[g].record} · ${ordShort(st[g].rank)}`) : ''));
         const sub = now == null ? Math.round(pr * 100) + '%' : isFinal ? '' : Math.round(pr * 100) + '% · proj ' + f1(proj);
         r.append(badge(g), nm, el('span', 'bc-pv-pct', sub), el('b', 'bc-pv-proj', now == null ? f1(proj) : f2(now)));
         return r;
@@ -2988,6 +3180,7 @@ dash.calc('fines_ledger', {
       else odds.append(el('b', null, fav + ' ' + fp + '%'), document.createTextNode(lv ? ' to win from here' : ' to win'));
       const right = el('span'); right.append(document.createTextNode(lead + ' '), el('span', 'bc-pv-chev', '▾'));
       cap.append(odds, right);
+      if (m.round) { c.classList.add(m.bracket === 'winners' ? 'po' : 'cons'); c.append(el('div', 'bc-pv-round', m.round + (m.bracket === 'winners' && m.a_seed ? ' · ' + m.a_seed + ' vs ' + m.b_seed + ' seed' : ''))); }
       c.append(k, row(m.a, pa, prob, la), row(m.b, pb, 1 - prob, lb), bar, cap, x);
       const toggle = () => { const on = !c.classList.contains('open'); c.classList.toggle('open', on); c.setAttribute('aria-expanded', String(on)); };
       c.addEventListener('click', (ev) => { if (ev.target.closest('.bc-who, .bc-badge, .bc-pv-more')) return; toggle(); });
@@ -3199,7 +3392,7 @@ dash.calc('fines_ledger', {
         {field: 'dropped', sortKey: 'dropped', label: 'Dropped', left: true, d: true},
         {field: 'kind', sortKey: 'kind', label: 'How', d: true},
         {field: 'b', sortKey: 'b', label: 'Bid', fmt: (v) => (v ? '$' + v : '')}
-      ], (x) => x.k, {key: 'w', dir: 'desc'});
+      ], (x) => x.k, {key: 'w', dir: 'desc'}, {limit: 10});
     }
   }
 
@@ -3471,20 +3664,227 @@ dash.calc('fines_ledger', {
     elU.title = d.toLocaleString('en-GB');
   }
 
-  const DRAW = {week: drawWeekPage, fines: drawMoneyPage, trophies: drawTrophyPage, standings: drawStandingsPage, history: drawHistoryPage, records: drawRecordsPage, rivals: drawRivalsPage, playoffs: drawPlayoffsPage, draft: drawDraftPage};
+  // ---------- PLAYOFF POOL ----------
+  const poolPct = (v) => (v > 0 ? '+' : '') + f1(v) + '%';
+  function poolTip(tip, d) {
+    tip.append('div').attr('class', 'bc-tip-k').text(d.gm);
+    tip.append('div').text('Average to beat: ' + f1(d.base));
+    (d.weeks || []).forEach((w) => { if (d['w' + w] != null) tip.append('div').text(`Week ${w}: ${f1(d['w' + w])} (${poolPct(d['p' + w])})`); });
+    if (d.score != null) tip.append('div').text(`Playoff average ${f1(d.avg)}, score ${poolPct(d.score)}`);
+  }
+  function drawPoolRace(elm, rows, started) {
+    elm.replaceChildren();
+    const data = started ? rows.filter((r) => r.score != null) : rows.slice().sort((a, b) => b.base - a.base);
+    const W = Math.max(280, elm.clientWidth), barH = 24, gap = 8, top = 4, bottom = 24;
+    const H = top + data.length * (barH + gap) + bottom;
+    const svg = d3.select(elm).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', started ? 'Playoff pool race: each GM against their own regular-season average' : 'Playoff pool: the regular-season average each GM has to beat');
+    const left = started ? 104 : 86, valW = started ? 64 : 48;
+    const v = (d) => (started ? d.score : d.base);
+    let x;
+    if (started) { const m = Math.max(5, d3.max(data, (d) => Math.abs(d.score)) || 5) * 1.08; x = d3.scaleLinear([-m, m], [left, W - valW]); }
+    else x = d3.scaleLinear([0, d3.max(data, (d) => d.base) * 1.04], [left, W - valW]);
+    const y = (i) => top + i * (barH + gap);
+    const ticks = x.ticks(PHONE.matches ? 2 : 6);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', top).attr('y2', H - bottom).attr('stroke', 'rgba(255,255,255,.05)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (t) => x(t)).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#6b7180').text((t) => (started ? (t > 0 ? '+' : '') + t + '%' : t));
+    if (started) svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top - 2).attr('y2', H - bottom + 2).attr('stroke', '#6b7180').attr('stroke-width', 1.5);
+    const tip = d3.select(elm).append('div').attr('class', 'bc-tip').style('opacity', 0);
+    data.forEach((d, i) => {
+      const g = svg.append('g'), col = gmColor(d.gm), mid = y(i) + barH / 2;
+      if (ME.gm === d.gm) g.append('rect').attr('x', 0).attr('y', y(i) - gap / 2 + 1).attr('width', W).attr('height', barH + gap - 2).attr('rx', 6).attr('fill', col).attr('fill-opacity', 0.1);
+      let tx = 4;
+      if (started) { g.append('text').attr('x', 4).attr('y', mid + 4).attr('font-size', 11).attr('font-weight', 700).attr('fill', d.rank === 1 ? '#e9c46b' : '#6b7180').text(d.rank); tx = 24; }
+      g.append('circle').attr('cx', tx + 5).attr('cy', mid).attr('r', 5).attr('fill', col);
+      g.append('text').attr('x', tx + 16).attr('y', mid + 4).attr('font-size', 13).attr('font-weight', 700).attr('fill', '#eceef2').text(d.gm);
+      const x0 = started ? x(0) : x(0), x1 = x(v(d));
+      g.append('rect').attr('x', Math.min(x0, x1)).attr('y', y(i) + barH * 0.2).attr('width', Math.max(2, Math.abs(x1 - x0))).attr('height', barH * 0.6).attr('rx', 3).attr('fill', col).attr('fill-opacity', started && d.score < 0 ? 0.55 : 0.95);
+      g.append('text').attr('x', W - valW + 8).attr('y', mid + 5).attr('font-size', 14).attr('font-weight', 800).attr('font-family', "'Inter Tight', Inter, sans-serif")
+        .attr('fill', started && d.rank === 1 ? '#e9c46b' : '#eceef2').text(started ? poolPct(d.score) : f1(d.base));
+      g.append('rect').attr('x', 0).attr('y', y(i) - gap / 2).attr('width', W).attr('height', barH + gap).attr('fill', 'transparent')
+        .on('mousemove', (ev) => { tip.style('opacity', 1).html(''); poolTip(tip, d); placeTip(tip, elm, ev); })
+        .on('mouseleave', () => tip.style('opacity', 0))
+        .on('click', () => openProfile && openProfile(d.gm));
+    });
+  }
+  function drawPoolLine(elm, rows) {
+    elm.replaceChildren();
+    const data = rows.filter((r) => r.path && r.path.length);
+    const W = Math.max(280, elm.clientWidth), H = PHONE.matches ? 260 : 300, top = 14, bottom = 28, left = 46, right = PHONE.matches ? 62 : 78;
+    const svg = d3.select(elm).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Playoff pool score after each week, one line per GM');
+    const steps = ['Start', 15, 16, 17, 18];
+    const x = d3.scalePoint(steps, [left, W - right]);
+    const m = Math.max(5, d3.max(data, (d) => d3.max(d.path, (p) => Math.abs(p.pct))) || 5) * 1.1;
+    const yy = d3.scaleLinear([-m, m], [H - bottom, top]).nice();
+    const ticks = yy.ticks(5);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', left).attr('x2', W - right).attr('y1', (t) => yy(t)).attr('y2', (t) => yy(t)).attr('stroke', 'rgba(255,255,255,.05)');
+    svg.append('line').attr('x1', left).attr('x2', W - right).attr('y1', yy(0)).attr('y2', yy(0)).attr('stroke', '#6b7180').attr('stroke-width', 1.2);
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', left - 6).attr('y', (t) => yy(t) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#6b7180').text((t) => (t > 0 ? '+' : '') + t + '%');
+    svg.append('g').selectAll('text').data(steps).join('text').attr('x', (s) => x(s)).attr('y', H - 8).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#6b7180').text((s) => (s === 'Start' ? 'Start' : 'Wk ' + s));
+    const bold = new Set(data.filter((d) => d.rank <= 3).map((d) => d.gm).concat(ME.gm ? [ME.gm] : []));
+    const line = d3.line().x((p) => x(p.week)).y((p) => yy(p.pct));
+    const gs = [];
+    const order = data.slice().sort((a, b) => Number(bold.has(a.gm)) - Number(bold.has(b.gm)));
+    order.forEach((d) => {
+      const pts = [{week: 'Start', pct: 0}].concat(d.path);
+      const col = gmColor(d.gm), on = bold.has(d.gm);
+      const g = svg.append('g').attr('class', 'bc-pl').style('opacity', on ? 1 : 0.4);
+      g.append('path').attr('d', line(pts)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', on ? 3 : 1.6).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+      g.selectAll('circle').data(d.path).join('circle').attr('cx', (p) => x(p.week)).attr('cy', (p) => yy(p.pct)).attr('r', on ? 3.5 : 2.5).attr('fill', col);
+      g.append('path').attr('d', line(pts)).attr('fill', 'none').attr('stroke', 'transparent').attr('stroke-width', 14).style('cursor', 'pointer')
+        .on('mouseenter', () => { svg.selectAll('.bc-pl').style('opacity', 0.15); g.style('opacity', 1).raise(); })
+        .on('mouseleave', () => { gs.forEach(([gg, o]) => gg.style('opacity', o)); })
+        .on('click', () => { svg.selectAll('.bc-pl').style('opacity', 0.15); g.style('opacity', 1).raise(); });
+      gs.push([g, on ? 1 : 0.4]);
+      d._ly = yy(d.path[d.path.length - 1].pct); d._lx = x(d.path[d.path.length - 1].week); d._g = g;
+    });
+    // end labels, nudged apart
+    const lab = data.slice().sort((a, b) => a._ly - b._ly);
+    for (let i = 1; i < lab.length; i++) if (lab[i]._ly - lab[i - 1]._ly < 12) lab[i]._ly = lab[i - 1]._ly + 12;
+    const over = lab.length ? lab[lab.length - 1]._ly - (H - bottom) : 0;
+    if (over > 0) lab.forEach((d) => { d._ly -= over; });
+    const labG = svg.append('g');
+    lab.forEach((d) => {
+      labG.append('text').attr('opacity', bold.has(d.gm) ? 1 : 0.8).attr('x', d._lx + 8).attr('y', d._ly + 4).attr('font-size', 11).attr('font-weight', 700).attr('fill', gmColor(d.gm)).text(d.gm + ' ' + poolPct(d.path[d.path.length - 1].pct));
+    });
+  }
+  function drawPoolPage() {
+    const pr = dash.data('pool_race');
+    const chart = document.getElementById('chart-pool');
+    if (pr.status !== 'ok') { if (pr.status === 'error') failLine(chart); return; }
+    const rows = pr.data;
+    const weeks = rows.length ? rows[0].weeks : [];
+    const started = weeks.some((w) => rows.some((r) => r['w' + w] != null));
+    const n = rows.length;
+    document.getElementById('pool-pot').textContent = (n * 10) + '€';
+    document.getElementById('pool-pot-sub').textContent = `10€ from all ${n}, winner takes all`;
+    const lead = rows.find((r) => r.rank === 1);
+    const leadEl = document.getElementById('pool-lead'), leadSub = document.getElementById('pool-lead-sub');
+    leadEl.replaceChildren();
+    if (started && lead) { leadEl.append(badge(lead.gm, true), document.createTextNode(' ' + lead.gm)); leadSub.textContent = poolPct(lead.score) + ' on his average'; }
+    else { leadEl.textContent = 'Nobody yet'; leadSub.textContent = 'Starts with week 15'; }
+    const last = weeks.length ? weeks[weeks.length - 1] : null;
+    document.getElementById('pool-weeks').textContent = weeks.length + ' of 4';
+    document.getElementById('pool-weeks-sub').textContent = last ? 'Through week ' + last : 'Weeks 15 to 18';
+    const xk = document.getElementById('pool-x-k'), xv = document.getElementById('pool-x'), xs = document.getElementById('pool-x-sub');
+    xv.replaceChildren();
+    if (started) {
+      const best = rows.filter((r) => r['p' + last] != null).sort((a, b) => b['p' + last] - a['p' + last])[0];
+      xk.textContent = 'Best week ' + last;
+      xv.append(badge(best.gm, true), document.createTextNode(' ' + best.gm));
+      xs.textContent = `${f1(best['w' + last])} points, ${poolPct(best['p' + last])}`;
+    } else {
+      const hard = rows.slice().sort((a, b) => b.base - a.base)[0];
+      xk.textContent = 'Toughest number';
+      if (hard) { xv.append(badge(hard.gm, true), document.createTextNode(' ' + hard.gm)); xs.textContent = f1(hard.base) + ' a week to break even'; }
+    }
+    document.getElementById('pool-race-title').textContent = started ? 'The race' : 'Your number to beat';
+    document.getElementById('pool-race-sub').textContent = started ? 'Score against your own regular season' : 'Regular-season average, weeks 1 to 14';
+    drawPoolRace(chart, rows, started);
+    const lineSeg = document.getElementById('pool-line-seg');
+    lineSeg.hidden = !started;
+    if (started) drawPoolLine(document.getElementById('chart-pool-line'), rows);
+    const cols = [];
+    if (started) cols.push({field: 'rank', sortKey: 'rank', label: '#', firstDir: 'asc'});
+    cols.push(gmCol, {field: 'base', sortKey: 'base', label: 'To beat', fmt: f1});
+    [15, 16, 17, 18].forEach((w) => cols.push({field: 'w' + w, sortKey: 'w' + w, label: 'Wk ' + w, fmt: f1, d: true,
+      cell: (td, val, r) => { const p = r['p' + w]; if (p == null) return; td.title = poolPct(p) + ' on average'; td.classList.add(p > 0.05 ? 'bc-pos' : p < -0.05 ? 'bc-neg' : 'bc-zero'); }}));
+    cols.push({field: 'avg', sortKey: 'avg', label: 'Playoff avg', fmt: f1, d: true});
+    cols.push({field: 'score', sortKey: 'score', label: 'Score', fmt: poolPct, sign: true, cls: 'bc-strong'});
+    drawTable(document.getElementById('tbl-pool'), rows, cols, (r) => r.gm, started ? {key: 'rank', dir: 'asc'} : {key: 'base', dir: 'desc'}, {hl: (r) => r.rank === 1});
+  }
+
+  function drawWho() {
+    const seg = document.getElementById('who-seg');
+    if (ME.gm || store.get('sppj-me-skip')) { seg.hidden = true; return; }
+    seg.hidden = false;
+    const grid = document.getElementById('who-grid');
+    grid.replaceChildren(...Object.keys(GM).filter((g) => g !== 'Tomek').sort().map((g) => {
+      const b = el('button', 'bc-who-btn'); b.type = 'button'; b.style.setProperty('--gm', gmColor(g));
+      b.append(badge(g, true), el('span', null, g));
+      b.addEventListener('click', () => {
+        const pick = document.getElementById('me-pick'); pick.value = g; pick.dispatchEvent(new Event('change'));
+        seg.hidden = true;
+      });
+      return b;
+    }));
+  }
+  document.getElementById('pv-bracket').addEventListener('click', () => { show('playoffs', true); document.getElementById('page-playoffs').scrollIntoView({block: 'start'}); });
+  function goTo(p) {
+    if (p === 'recap') {
+      if (state.page !== 'week') show('week', true);
+      const t = document.getElementById('week-title');
+      if (t) { const top = t.getBoundingClientRect().top + window.scrollY - document.getElementById('tabs').offsetHeight - 12; window.scrollTo({top, behavior: reduced ? 'auto' : 'smooth'}); }
+      return;
+    }
+    show(p, true);
+    const top = document.getElementById('page-' + p).getBoundingClientRect().top;
+    const th = document.getElementById('tabs').offsetHeight;
+    if (top < th || top > window.innerHeight * 0.6) window.scrollBy(0, top - th - 8);
+  }
+  document.querySelectorAll('#hero .bc-stat').forEach((t, i) => {
+    const p = i < 2 ? 'fines' : 'trophies';
+    t.classList.add('bc-go'); t.tabIndex = 0; t.setAttribute('role', 'link'); t.setAttribute('aria-label', t.querySelector('.bc-k').textContent + ', open ' + (p === 'fines' ? 'Fines' : 'Trophies'));
+    t.addEventListener('click', (ev) => { if (ev.target.closest('.bc-badge, .bc-who')) return; goTo(p); });
+    t.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') goTo(p); });
+  });
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goTo(b.dataset.go)));
+  document.getElementById('week-awards').addEventListener('click', (ev) => {
+    if (!ev.target.closest('.bc-award') || ev.target.closest('.bc-badge, .bc-who, button, a')) return;
+    goTo('trophies');
+  });
+  document.getElementById('who-skip').addEventListener('click', () => { store.set('sppj-me-skip', '1'); document.getElementById('who-seg').hidden = true; });
+
+  const DRAW = {week: () => { drawWeekPage(); drawWho(); }, fines: drawMoneyPage, pool: drawPoolPage, trophies: drawTrophyPage, standings: drawStandingsPage, history: drawHistoryPage, records: drawRecordsPage, rivals: drawRivalsPage, playoffs: drawPlayoffsPage, draft: drawDraftPage};
   const tabBtns = [...document.querySelectorAll('#tabs button')];
+  const TAB_GROUP = ['records', 'rivals', 'playoffs', 'history', 'draft'];
+  const TAB_NAMES = {records: 'Records', rivals: 'Rivals', playoffs: 'Playoffs', history: 'History', draft: 'Draft & waivers'};
+  const tabMenu = document.getElementById('tabmenu'), menuItems = [...tabMenu.querySelectorAll('button')];
+  const groupBtn = tabBtns.find((b) => b.dataset.group);
+  function closeTabMenu() { if (tabMenu.hidden) return; tabMenu.hidden = true; groupBtn.setAttribute('aria-expanded', 'false'); }
+  function toggleTabMenu(b) {
+    if (!tabMenu.hidden) { closeTabMenu(); return; }
+    tabMenu.hidden = false; b.setAttribute('aria-expanded', 'true'); menuY = window.scrollY; menuX = document.getElementById('tabs').scrollLeft;
+    const r = b.getBoundingClientRect(), w = tabMenu.offsetWidth;
+    tabMenu.style.top = Math.round(r.bottom + 6) + 'px';
+    tabMenu.style.left = Math.round(Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8))) + 'px';
+    (menuItems.find((m) => m.dataset.page === state.page) || menuItems[0]).focus();
+  }
+  menuItems.forEach((m, i) => {
+    m.addEventListener('click', () => {
+      show(m.dataset.page, true);
+      const top = document.getElementById('page-' + m.dataset.page).getBoundingClientRect().top;
+      const th = document.getElementById('tabs').offsetHeight;
+      if (top < th) window.scrollBy(0, top - th - 8);
+      groupBtn.focus();
+    });
+    m.addEventListener('keydown', (ev) => {
+      const d = ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0;
+      if (d) { ev.preventDefault(); menuItems[(i + d + menuItems.length) % menuItems.length].focus(); }
+      if (ev.key === 'Escape') { closeTabMenu(); groupBtn.focus(); }
+    });
+  });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('#tabmenu, [data-group]')) closeTabMenu(); });
+  let menuY = 0, menuX = 0;
+  window.addEventListener('scroll', () => { if (!tabMenu.hidden && Math.abs(window.scrollY - menuY) > 48) closeTabMenu(); }, {passive: true});
+  document.getElementById('tabs').addEventListener('scroll', () => { if (!tabMenu.hidden && Math.abs(document.getElementById('tabs').scrollLeft - menuX) > 24) closeTabMenu(); }, {passive: true});
+  window.addEventListener('resize', closeTabMenu);
   function show(p, push) {
     if (!PAGES.includes(p)) p = 'week';
     state.page = p;
     document.querySelector('.bc').dataset.page = p;
     PAGES.forEach((q) => { document.getElementById('page-' + q).hidden = q !== p; });
     if (p === 'week' && HL.go && HL.n) requestAnimationFrame(() => { const t = document.getElementById('hl-track'); t.scrollLeft = HL.i * t.clientWidth; });
-    tabBtns.forEach((b) => { const on = b.dataset.page === p; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    tabBtns.forEach((b) => { const on = b.dataset.group ? TAB_GROUP.includes(p) : b.dataset.page === p; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    menuItems.forEach((m) => m.setAttribute('aria-current', String(m.dataset.page === p)));
+    groupBtn.firstChild.textContent = TAB_GROUP.includes(p) ? TAB_NAMES[p] : 'More';
+    closeTabMenu();
     if (push) { try { history.replaceState(null, '', '#' + p); } catch (e) { /* sandboxed frame */ } }
     DRAW[p]();
   }
   tabBtns.forEach((b, i) => {
     b.addEventListener('click', () => {
+      if (b.dataset.group) { toggleTabMenu(b); return; }
       show(b.dataset.page, true);
       const top = document.getElementById('page-' + b.dataset.page).getBoundingClientRect().top;
       const th = document.getElementById('tabs').offsetHeight;
@@ -3494,7 +3894,7 @@ dash.calc('fines_ledger', {
       const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
       const n = tabBtns[(i + d + tabBtns.length) % tabBtns.length];
-      n.focus(); show(n.dataset.page, true);
+      n.focus(); show(n.dataset.group ? (TAB_GROUP.includes(state.page) ? state.page : 'records') : n.dataset.page, true);
     });
   });
 
