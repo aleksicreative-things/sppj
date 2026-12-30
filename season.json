@@ -168,7 +168,8 @@
 {"week":"16","gm":"Anton","player":"Derrick Henry","points":"0.4","type":"Goose egg"},
 {"week":"16","gm":"Eero","player":"Parker Washington","points":"0.9","type":"Goose egg"},
 {"week":"16","gm":"Jose","player":"Chris Boswell","points":"-1","type":"Double goose egg"},
-{"week":"16","gm":"Joel","player":"Empty D/ST slot","points":"0","type":"Unfilled roster"}
+{"week":"16","gm":"Joel","player":"Empty D/ST slot","points":"0","type":"Unfilled roster"},
+{"week":"16","gm":"Joel","player":"Empty D/ST slot","points":"0","type":"Goose egg"}
 ],
 "weekly_trophies_2026":[
 {"week":"1","most_points_gm":"Joel","most_points":"173.66","least_points_gm":"Jussi","least_points":"93.12","top_player":"Caleb Williams","top_player_pts":"37.26","top_player_gm":"Joel","gm_move_player":"Dallas Goedert","gm_move_pts":"21.7","gm_move_gm":"Peetu","coach_gm":"Makkis","coach_lineup_pct":"100","coach_bench_pts":"19.6","blowout_gm":"Joel","blowout_margin":"70.64","blown_out_gm":"Jose"},
@@ -501,7 +502,7 @@
 {"week":"14","gm":"Eero","blurb":"Beat Anton by 0.14, the closest win in SPPJ regular-season history, with Kirk Cousins on 2.54. Also started Parker Washington, who didn't play, for 5 more euros. 46 euros in fines, the new league leader. Allu next in the consolation bowl."}
 ],
 "meta_2026":[
-{"key":"updated_at","value":"2026-12-30T12:26:57Z"}
+{"key":"updated_at","value":"2026-12-30T12:41:17Z"}
 ],
 "power_inputs_2026":[
 {"week":"1","gm":"Allu","roster_proj":"119.21","out":"","questionable":""},
